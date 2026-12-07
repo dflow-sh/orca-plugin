@@ -1,33 +1,40 @@
 # dFlow for Orca
 
-Orca plugin that registers the dFlow **control plane** MCP server so coding agents can deploy and operate apps.
+Stage app changes from Orca. You decide what goes live.
+
+This plugin registers the dFlow **control plane** MCP server for agents Orca launches.
 
 | | |
 | --- | --- |
-| MCP URL | `https://api.dflow.sh/mcp` |
-| Catalog id | `dflow-sh.dflow` |
-| Status | [orca.dev/plugins/dflow-sh/orca-plugin](https://orca.dev/plugins/dflow-sh/orca-plugin) |
+| MCP | `https://api.dflow.sh/mcp` |
+| Catalog | [orca.dev/plugins/dflow-sh/orca-plugin](https://orca.dev/plugins/dflow-sh/orca-plugin) |
+| Install id | `dflow-sh.dflow` |
 
-This is **not** [dflow-sh/plugin](https://github.com/dflow-sh/plugin) (that package connects agents to **dFlow Cloud** at `https://app.dflow.sh/api/mcp`).
+**Invite-only beta.** You need a dFlow account (or a beta invite) before agents can call the API. This is not [dflow-sh/plugin](https://github.com/dflow-sh/plugin) (Cloud at `app.dflow.sh`).
 
-## Install
+## Install in Orca
 
-1. Open [dFlow on Orca Plugins](https://orca.dev/plugins/dflow-sh.dflow?catalog=community) (after the directory lists this release), or search **dFlow** in Settings → Plugins.
-2. Install and approve the plugin. It adds an MCP server under **Settings → MCP servers → From plugins**.
-3. Enable it for the agents and workspaces that should deploy.
-4. Sign in when Orca prompts, or use a workspace token from `dflow tokens:create` as the MCP client requires. Do not put tokens in this repository.
+1. Open [dFlow in the plugin directory](https://orca.dev/plugins/dflow-sh.dflow?catalog=community), or **Settings → Plugins → Add plugin → From a Git URL…** and paste `https://github.com/dflow-sh/orca-plugin#v1.0.1`.
+2. Review access and install. The plugin adds **dflow** under **Settings → MCP servers → From plugins**.
+3. Enable it for the agent or bot that should use dFlow.
+4. Sign in when Orca prompts (OAuth on `api.dflow.sh`), or use a workspace token from `dflow tokens:create` if your client asks for a bearer token.
+5. Prefer **Ask for approval** on a deploy bot. Keep the `deploy` scope off at consent until you want the agent to ship without a human step.
 
-Skills for this control plane live in the public CLI repo: `npx skills add dflow-sh/dflow`. Orca cannot install plugin skills yet; MCP tools are enough for deploy.
+Optional skills (separate from this plugin — Orca cannot ship skills in a plugin yet):
+
+```bash
+npx skills add dflow-sh/dflow
+```
 
 ## What agents can do
 
-Through MCP: workspaces, projects, environments, `dflow.json` apply, image and GitHub deploys, routes, env and secrets, PostgreSQL / MySQL / MongoDB / Redis, logs, metrics, and operations wait. Destructive tools need a confirmation argument.
+Through MCP: register and join beta, create projects and environments, apply `dflow.json`, stage image and GitHub deploys, set routes, env and secrets, PostgreSQL / MySQL / MongoDB / Redis, logs, metrics, and wait on operations. Destructive tools need a confirmation argument.
 
-Docs: [docs.k8s.dflow.sh](https://docs.k8s.dflow.sh) · CLI install: [dflow-sh/dflow](https://github.com/dflow-sh/dflow)
+## Safe by default
 
-## Publish notes
+dFlow is built so an agent can stage changes and a person decides what goes live. Do not paste tokens into chat or this repository.
 
-Community listing: topic `orca-plugin` + SemVer tag `vX.Y.Z`. No pull request to Orca. See [Add your plugin](https://orca.dev/plugins/add).
+Docs: [docs.k8s.dflow.sh](https://docs.k8s.dflow.sh) · CLI: [dflow-sh/dflow](https://github.com/dflow-sh/dflow)
 
 ## License
 

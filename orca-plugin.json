@@ -4,8 +4,8 @@
   "execution": "declarative",
   "id": "dflow",
   "name": "dFlow",
-  "version": "1.0.0",
-  "description": "Gives the agents Orca launches the dFlow control plane MCP server at https://api.dflow.sh/mcp: register, create a project and environment, apply dflow.json, deploy, set routes, attach databases, and wait on operations. Nothing to bring — dFlow runs the machines. Not the Cloud plugin at app.dflow.sh.",
+  "version": "1.0.1",
+  "description": "Stage app changes from Orca. You decide what goes live. Connects agents to the dFlow control plane MCP so they can create projects, apply dflow.json, stage deploys and databases, and wait on operations. Invite-only beta. Not the Cloud plugin at app.dflow.sh.",
   "author": {
     "name": "dFlow",
     "url": "https://github.com/dflow-sh"
@@ -13,6 +13,11 @@
   "repository": "https://github.com/dflow-sh/orca-plugin",
   "license": "MIT",
   "homepage": "https://api.dflow.sh",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "dFlow wordmark and mark on a light background"
+  },
   "engines": {
     "orca": ">=1.4.276"
   },
