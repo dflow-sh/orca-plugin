@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "declarative",
+  "id": "dflow",
+  "name": "dFlow",
+  "version": "1.0.0",
+  "description": "Gives the agents Orca launches the dFlow control plane MCP server at https://api.dflow.sh/mcp: register, create a project and environment, apply dflow.json, deploy, set routes, attach databases, and wait on operations. Nothing to bring — dFlow runs the machines. Not the Cloud plugin at app.dflow.sh.",
+  "author": {
+    "name": "dFlow",
+    "url": "https://github.com/dflow-sh"
+  },
+  "repository": "https://github.com/dflow-sh/orca-plugin",
+  "license": "MIT",
+  "homepage": "https://api.dflow.sh",
+  "engines": {
+    "orca": ">=1.4.276"
+  },
+  "contributes": {
+    "mcpServers": [
+      {
+        "name": "dflow",
+        "url": "https://api.dflow.sh/mcp"
+      }
+    ]
+  },
+  "capabilities": []
+}
